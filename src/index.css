@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Viva Health Medical Foundation Design System */
+
+@layer base {
+  :root {
+    /* Core brand colors - Healthcare Green & White */
+    --background: 0 0% 100%;
+    --foreground: 150 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 10% 15%;
+
+    /* Primary - Viva Health Green */
+    --primary: 145 63% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light green tint */
+    --secondary: 145 40% 95%;
+    --secondary-foreground: 145 63% 25%;
+
+    /* Muted tones */
+    --muted: 150 20% 96%;
+    --muted-foreground: 150 10% 45%;
+
+    /* Accent - Warm coral for CTAs */
+    --accent: 15 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 20% 90%;
+    --input: 150 20% 90%;
+    --ring: 145 63% 32%;
+
+    --radius: 0.75rem;
+
+    /* Custom colors */
+    --hero-overlay: 150 30% 10%;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 0 0% 100%;
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(150 30% 10% / 0.08);
+    --shadow-lifted: 0 12px 40px -8px hsl(150 30% 10% / 0.15);
+    --shadow-glow: 0 0 40px hsl(145 63% 32% / 0.2);
+  }
+
+  .dark {
+    --background: 150 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 150 15% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 150 15% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 145 55% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 20% 18%;
+    --secondary-foreground: 145 40% 85%;
+
+    --muted: 150 15% 18%;
+    --muted-foreground: 150 10% 60%;
+
+    --accent: 15 75% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 20%;
+    --input: 150 15% 20%;
+    --ring: 145 55% 45%;
+
+    --hero-overlay: 150 30% 5%;
+    --glass-bg: 150 15% 12%;
+    --glass-border: 150 15% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    @apply bg-glass-bg/70 backdrop-blur-xl border border-glass-border/20;
+  }
+
+  .glass-strong {
+    @apply bg-glass-bg/85 backdrop-blur-2xl border border-glass-border/30;
+  }
+
+  /* Card hover lift effect */
+  .card-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-lift:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-lifted);
+  }
+
+  /* Hero text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Smooth link underline */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 origin-right transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+}
+
+@layer utilities {
+  /* Custom shadows */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-lifted {
+    box-shadow: var(--shadow-lifted);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Hero overlay gradient */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--hero-overlay) / 0.85) 0%,
+      hsl(var(--hero-overlay) / 0.6) 50%,
+      hsl(var(--hero-overlay) / 0.4) 100%
+    );
+  }
+
+  /* Section backgrounds */
+  .section-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--secondary)) 100%
+    );
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
